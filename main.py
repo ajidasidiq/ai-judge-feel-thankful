@@ -30,6 +30,9 @@ TEXT = (
 
 
 def main() -> None:
+    # The gate requires 1 to 1,000 Unicode code points, not only whitespace.
+    if not TEXT.strip() or not 1 <= len(TEXT) <= 1000:
+        raise SystemExit("entry.txt must be 1-1000 characters, not only whitespace")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
